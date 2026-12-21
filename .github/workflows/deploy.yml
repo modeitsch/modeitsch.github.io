@@ -1,11 +1,26 @@
-name: Deploy to GitHub Pages
+name: Build and deploy
 
+# Pull requests: build the site to catch breakage.
+# Pushes to master (e.g. merging a PR) or a manual run: build and publish
+# the `build/` folder to the gh-pages branch, which GitHub Pages serves at
+# modeitsch.com. This does the same thing as running `npm run deploy` locally.
 on:
   push:
-    branches: 'master'
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+# Never run two deploys at once; a newer push cancels an older queued one
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write # needed to push the gh-pages branch
 
 jobs:
-  build_site:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -14,36 +29,30 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          # Vite 8 needs Node ^20.19 or >=22.12
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
       - name: Build
-        env:
-          BASE_PATH: '/sveltekit-blog'
+        run: npm run build
+
+      - name: Check build output
         run: |
-          npm run build
+          test -f build/index.html
+          test -f build/CNAME
+          test -f build/.nojekyll
 
-      - name: Upload Artifacts
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: 'build/'
-
-  deploy:
-    needs: build_site
-    runs-on: ubuntu-latest
-
-    permissions:
-      pages: write
-      id-token: write
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Publish to gh-pages
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: >
+          npx gh-pages
+          --dist build
+          --dotfiles
+          --repo "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
+          --user "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
+          --message "Deploy ${{ github.sha }}"
