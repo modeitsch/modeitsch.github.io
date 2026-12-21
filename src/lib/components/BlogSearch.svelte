@@ -1,5 +1,6 @@
 <script>
-  import { Search, X } from 'lucide-svelte';
+  import MagnifyingGlassIcon from 'phosphor-svelte/lib/MagnifyingGlassIcon';
+  import XIcon from 'phosphor-svelte/lib/XIcon';
 
   let { posts = [], searchQuery = $bindable('') } = $props();
 
@@ -31,7 +32,7 @@
 
 <div class="blog-search" class:focused={isFocused}>
   <div class="search-icon" aria-hidden="true">
-    <Search size={20} />
+    <MagnifyingGlassIcon size={20} />
   </div>
   <input
     bind:this={inputElement}
@@ -50,7 +51,7 @@
       onclick={clearSearch}
       aria-label="Clear search"
     >
-      <X size={18} />
+      <XIcon size={18} />
     </button>
   {/if}
 </div>

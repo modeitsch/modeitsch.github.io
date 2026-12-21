@@ -119,7 +119,7 @@
     left: 0;
     width: 40px;
     height: 40px;
-    border: 2px solid rgba(37, 99, 235, 0.5);
+    border: 2px solid rgba(200, 245, 72, 0.55);
     border-radius: 50%;
     pointer-events: none;
     z-index: 9999;
@@ -131,14 +131,14 @@
     width: 60px;
     height: 60px;
     transform: translate(-30px, -30px) !important;
-    border-color: rgba(147, 51, 234, 0.8);
-    background-color: rgba(147, 51, 234, 0.1);
+    border-color: rgba(200, 245, 72, 0.9);
+    background-color: rgba(200, 245, 72, 0.12);
   }
 
   .cursor-ring.clicking {
     width: 30px;
     height: 30px;
-    border-color: rgba(236, 72, 153, 0.8);
+    border-color: rgba(255, 92, 57, 0.85);
   }
 
   .cursor-dot {
@@ -147,7 +147,7 @@
     left: 0;
     width: 8px;
     height: 8px;
-    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    background: var(--color-accent-fill);
     border-radius: 50%;
     pointer-events: none;
     z-index: 10000;

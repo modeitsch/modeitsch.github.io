@@ -54,7 +54,7 @@
 
   function createConfetti() {
     // Use theme-aware colors
-    const colors = ['var(--color-accent)', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
+    const colors = ['#C8F548', '#FF5C39', '#ECEEE6', '#FFC93C', '#7FD4FF'];
     confetti = Array.from({ length: 100 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,

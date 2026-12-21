@@ -1,18 +1,20 @@
 <script>
-  import { theme, THEMES, setTheme, currentTheme } from '$lib/stores/theme.js';
-  import { Sun, SunMoon, Terminal, Moon, Check } from 'lucide-svelte';
+  import { theme, THEMES, setTheme } from '$lib/stores/theme.js';
+  import SunIcon from 'phosphor-svelte/lib/SunIcon';
+  import TerminalWindowIcon from 'phosphor-svelte/lib/TerminalWindowIcon';
+  import MoonIcon from 'phosphor-svelte/lib/MoonIcon';
+  import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 
   let isOpen = $state(false);
   let pickerRef;
 
-  let CurrentThemeIcon = $derived(themeIcons[$theme]);
-
   const themeIcons = {
-    'clean-modern': Sun,
-    'clean-modern-dark': SunMoon,
-    'retro-terminal': Terminal,
-    'midnight': Moon
+    backstage: MoonIcon,
+    'backstage-light': SunIcon,
+    'retro-terminal': TerminalWindowIcon
   };
+
+  let CurrentThemeIcon = $derived(themeIcons[$theme] ?? MoonIcon);
 
   function handleClickOutside(event) {
     if (pickerRef && !pickerRef.contains(event.target)) {
@@ -62,16 +64,16 @@
         >
           <div
             class="theme-preview"
-            style="--preview-bg: {config.colors.background}; --preview-accent: {config.colors.accent}; --preview-text: {config.colors.textPrimary}"
+            style="--preview-bg: {config.preview.background}; --preview-accent: {config.preview.accent}; --preview-text: {config.preview.text}"
           >
-            <OptionIcon size={16} style="color: {config.colors.textPrimary}" />
+            <OptionIcon size={16} style="color: {config.preview.text}" />
           </div>
           <div class="theme-info">
             <span class="theme-name">{config.name}</span>
             <span class="theme-desc">{config.description}</span>
           </div>
           {#if $theme === key}
-            <Check size={16} class="check-icon" />
+            <CheckIcon size={16} class="check-icon" />
           {/if}
         </button>
       {/each}

@@ -1,5 +1,5 @@
 <script>
-  import { ExternalLink as ExternalLinkIcon } from 'lucide-svelte';
+  import ExternalLinkIcon from 'phosphor-svelte/lib/ArrowSquareOutIcon';
 
   let { href, className = '', children } = $props();
 

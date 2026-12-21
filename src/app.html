@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="%sveltekit.theme%">
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -11,8 +11,7 @@
 
 		<!-- PWA -->
 		<link rel="manifest" href="%sveltekit.assets%/manifest.json" />
-		<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)" />
-		<meta name="theme-color" content="#1e3a8a" media="(prefers-color-scheme: dark)" />
+		<meta name="theme-color" content="#0E0F0C" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-status-bar-style" content="default" />
 		<meta name="apple-mobile-web-app-title" content="Moshe Deitsch" />
@@ -21,7 +20,7 @@
 		<!-- Google Fonts -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@500..900&display=swap" rel="stylesheet" />
 
 		<!-- Preconnect to external resources -->
 		<link rel="preconnect" href="https://api.github.com" />
@@ -30,6 +29,18 @@
 		<!-- DNS Prefetch -->
 		<link rel="dns-prefetch" href="https://api.github.com" />
 		<link rel="dns-prefetch" href="https://avatars.githubusercontent.com" />
+
+		<!-- Apply the saved theme before first paint (keys match src/lib/stores/theme.js) -->
+		<script>
+			(function () {
+				try {
+					var themes = { 'backstage': 'dark', 'backstage-light': 'light', 'retro-terminal': 'dark' };
+					var t = localStorage.getItem('portfolio-theme');
+					if (!themes[t]) t = matchMedia('(prefers-color-scheme: light)').matches ? 'backstage-light' : 'backstage';
+					document.documentElement.classList.add('theme-' + t, themes[t]);
+				} catch (e) {}
+			})();
+		</script>
 
 		%sveltekit.head%
 	</head>

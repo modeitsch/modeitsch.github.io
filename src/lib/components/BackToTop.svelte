@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { browser } from '$app/environment';
-  import { ArrowUp } from 'lucide-svelte';
+  import ArrowUpIcon from 'phosphor-svelte/lib/ArrowUpIcon';
 
   let isVisible = $state(false);
   let scrollProgress = $state(0);
@@ -62,7 +62,7 @@
       />
     </svg>
     <span class="arrow-icon">
-      <ArrowUp size={20} />
+      <ArrowUpIcon size={20} />
     </span>
   </button>
 {/if}
@@ -75,7 +75,7 @@
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: var(--color-accent);
+    background: var(--color-accent-fill);
     border: none;
     cursor: pointer;
     display: flex;
@@ -103,17 +103,17 @@
   }
 
   .progress-ring-bg {
-    stroke: rgba(255, 255, 255, 0.3);
+    stroke: rgba(14, 15, 12, 0.2);
   }
 
   .progress-ring-circle {
-    stroke: white;
+    stroke: var(--color-on-accent);
     stroke-linecap: round;
     transition: stroke-dashoffset 0.1s ease;
   }
 
   .arrow-icon {
-    color: white;
+    color: var(--color-on-accent);
     display: flex;
     align-items: center;
     justify-content: center;
