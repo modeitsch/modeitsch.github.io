@@ -1,7 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import { browser } from '$app/environment';
-  import { ArrowUp } from 'lucide-svelte';
+  import ArrowUpIcon from 'phosphor-svelte/lib/ArrowUpIcon';
 
   let isVisible = $state(false);
   let scrollProgress = $state(0);
@@ -62,7 +62,7 @@
       />
     </svg>
     <span class="arrow-icon">
-      <ArrowUp size={20} />
+      <ArrowUpIcon size={20} />
     </span>
   </button>
 {/if}

@@ -1,6 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { Github, GitCommit, GitPullRequest, Star, GitBranch, ExternalLink } from 'lucide-svelte';
+  import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
+  import GitCommitIcon from 'phosphor-svelte/lib/GitCommitIcon';
+  import GitPullRequestIcon from 'phosphor-svelte/lib/GitPullRequestIcon';
+  import StarIcon from 'phosphor-svelte/lib/StarIcon';
+  import GitBranchIcon from 'phosphor-svelte/lib/GitBranchIcon';
+  import ArrowSquareOutIcon from 'phosphor-svelte/lib/ArrowSquareOutIcon';
   import { github, githubEvents, githubLoading, githubError } from '$lib/stores/github';
   import type { GitHubEvent } from '$lib/stores/github';
 
@@ -71,7 +76,7 @@
 <div class="github-activity">
   <div class="activity-header">
     <h3 class="activity-title">
-      <Github size={20} />
+      <GithubLogoIcon size={20} />
       Recent Activity
     </h3>
     <a
@@ -81,7 +86,7 @@
       class="profile-link"
     >
       View Profile
-      <ExternalLink size={14} />
+      <ArrowSquareOutIcon size={14} />
     </a>
   </div>
 
@@ -99,7 +104,7 @@
     </div>
   {:else if $githubError}
     <div class="error-state">
-      <Github size={40} />
+      <GithubLogoIcon size={40} />
       <p>Unable to load activity</p>
       <button onclick={() => github.fetchEvents()} class="retry-button">
         Try again
@@ -126,7 +131,7 @@
               {formatTime(event.created_at)}
             </p>
           </div>
-          <ExternalLink size={14} class="external-icon" />
+          <ArrowSquareOutIcon size={14} class="external-icon" />
         </a>
       {/each}
     </div>

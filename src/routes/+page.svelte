@@ -1,5 +1,8 @@
 <script>
-  import { ArrowRight, Github, ExternalLink, Guitar } from 'lucide-svelte';
+  import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
+  import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
+  import ArrowSquareOutIcon from 'phosphor-svelte/lib/ArrowSquareOutIcon';
+  import GuitarIcon from 'phosphor-svelte/lib/GuitarIcon';
   import SkillCard from '$lib/components/SkillCard.svelte';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import GitHubStats from '$lib/components/GitHubStats.svelte';
@@ -47,7 +50,7 @@
           <p class="hero-tagline">
             Coding for breakfast, coding for lunch&hellip;
             <span class="hero-brunch">
-              <Guitar size={20} aria-hidden="true" />
+              <GuitarIcon size={20} aria-hidden="true" />
               <span>playing guitar for brunch</span>
             </span>
           </p>
@@ -59,11 +62,11 @@
           <div class="hero-buttons">
             <a href="/projects" class="btn-primary">
               <span>View My Work</span>
-              <ArrowRight size={20} />
+              <ArrowRightIcon size={20} />
             </a>
             <a href="/contact" class="btn-secondary">
               <span>Get In Touch</span>
-              <ArrowRight size={20} />
+              <ArrowRightIcon size={20} />
             </a>
           </div>
 
@@ -158,7 +161,7 @@
       <div class="text-center mt-12">
         <a href="/projects" class="btn-primary">
           <span>View All Projects</span>
-          <ArrowRight size={20} />
+          <ArrowRightIcon size={20} />
         </a>
       </div>
     </div>
@@ -201,12 +204,12 @@
       <div class="flex flex-col sm:flex-row gap-4 justify-center">
         <a href="/contact" class="btn-primary">
           <span>Get In Touch</span>
-          <ArrowRight size={20} />
+          <ArrowRightIcon size={20} />
         </a>
         <a href="https://github.com/modeitsch" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-          <Github size={20} />
+          <GithubLogoIcon size={20} />
           <span>View GitHub</span>
-          <ExternalLink size={16} />
+          <ArrowSquareOutIcon size={16} />
         </a>
       </div>
     </div>

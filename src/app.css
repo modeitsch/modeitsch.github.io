@@ -684,3 +684,25 @@ input::placeholder, textarea::placeholder {
     animation: none !important;
   }
 }
+
+/* ===== ICONS =====
+   Phosphor duotone icons draw their second layer as a shape with
+   opacity="0.2". Make that layer solid lime everywhere... */
+svg [opacity='0.2'] {
+  fill: var(--color-accent-fill);
+  opacity: 1;
+}
+
+/* ...except where the icon already sits on lime, or is lime itself:
+   there it becomes a soft tint of the icon's own color. */
+.btn-primary svg [opacity='0.2'],
+.icon-container svg [opacity='0.2'],
+.contact-icon svg [opacity='0.2'],
+.back-to-top svg [opacity='0.2'],
+.track-links a:hover svg [opacity='0.2'],
+.text-accent svg [opacity='0.2'],
+a.active svg [opacity='0.2'],
+.theme-retro-terminal svg [opacity='0.2'] {
+  fill: currentColor;
+  opacity: 0.25;
+}

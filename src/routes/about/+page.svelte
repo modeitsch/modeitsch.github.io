@@ -1,5 +1,7 @@
 <script>
-  import { Mail, Github, Linkedin } from 'lucide-svelte';
+  import EnvelopeSimpleIcon from 'phosphor-svelte/lib/EnvelopeSimpleIcon';
+  import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
+  import LinkedinLogoIcon from 'phosphor-svelte/lib/LinkedinLogoIcon';
   import SkillCard from '$lib/components/SkillCard.svelte';
   import { experiences, allTechnologies, aboutSkills } from '$lib/data';
 
@@ -34,7 +36,7 @@
 
           <div class="hero-buttons">
             <a href="mailto:moshe.deitsch@gmail.com" class="btn-primary">
-              <Mail size={20} />
+              <EnvelopeSimpleIcon size={20} />
               <span>Get In Touch</span>
             </a>
           </div>
@@ -133,7 +135,7 @@
           class="social-link"
           aria-label="GitHub"
         >
-          <Github size={24} />
+          <GithubLogoIcon size={24} />
         </a>
 
         <a
@@ -143,7 +145,7 @@
           class="social-link"
           aria-label="LinkedIn"
         >
-          <Linkedin size={24} />
+          <LinkedinLogoIcon size={24} />
         </a>
 
         <a
@@ -151,7 +153,7 @@
           class="social-link"
           aria-label="Email"
         >
-          <Mail size={24} />
+          <EnvelopeSimpleIcon size={24} />
         </a>
       </div>
     </div>

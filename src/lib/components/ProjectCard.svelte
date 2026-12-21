@@ -1,5 +1,6 @@
 <script>
-  import { Github, ExternalLink } from 'lucide-svelte';
+  import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
+  import ArrowSquareOutIcon from 'phosphor-svelte/lib/ArrowSquareOutIcon';
   import { pointerGlow } from '$lib/actions/pointerGlow.js';
 
   let { project } = $props();
@@ -11,12 +12,12 @@
     <div class="project-links">
       {#if project.github}
         <a href={project.github} target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub">
-          <Github size={18} />
+          <GithubLogoIcon size={18} />
         </a>
       {/if}
       {#if project.demo}
         <a href={project.demo} target="_blank" rel="noopener noreferrer" aria-label="View live demo">
-          <ExternalLink size={18} />
+          <ArrowSquareOutIcon size={18} />
         </a>
       {/if}
     </div>

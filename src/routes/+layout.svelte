@@ -7,6 +7,7 @@
   import SEO from '$lib/components/SEO.svelte';
   import PageTransition from '$lib/components/PageTransition.svelte';
   import BackToTop from '$lib/components/BackToTop.svelte';
+  import IconContext from 'phosphor-svelte/lib/IconContext';
   import { onMount } from 'svelte';
   import { onNavigate } from '$app/navigation';
   import { initAudio } from '$lib/stores/sound.js';
@@ -57,6 +58,9 @@
 <!-- SEO -->
 <SEO />
 
+<!-- Every Phosphor icon on the site is duotone by default; the second
+     layer is colored lime in app.css ("ICONS") -->
+<IconContext values={{ weight: 'duotone' }}>
 <div class="min-h-screen flex flex-col bg-background">
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <Header />
@@ -70,6 +74,7 @@
   <KonamiCode />
   <BackToTop />
 </div>
+</IconContext>
 
 {#if showCurtain}
   <div class="vt-curtain" aria-hidden="true"></div>

@@ -1,10 +1,13 @@
-import { Mail, Github, Linkedin, Twitter } from 'lucide-svelte';
+import EnvelopeSimpleIcon from 'phosphor-svelte/lib/EnvelopeSimpleIcon';
+import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
+import LinkedinLogoIcon from 'phosphor-svelte/lib/LinkedinLogoIcon';
+import TwitterLogoIcon from 'phosphor-svelte/lib/TwitterLogoIcon';
 import type { ContactMethod, FAQ } from '$lib/types';
 
 export const contactMethods: ContactMethod[] = [
   {
     href: "mailto:moshedeitsch@outlook.com",
-    icon: Mail,
+    icon: EnvelopeSimpleIcon,
     title: "Email",
     description: "moshedeitsch [at] outlook [dot] com",
     gradient: "var(--color-accent-fill)",
@@ -12,7 +15,7 @@ export const contactMethods: ContactMethod[] = [
   },
   {
     href: "https://linkedin.com/in/moshe-deitsch",
-    icon: Linkedin,
+    icon: LinkedinLogoIcon,
     title: "LinkedIn",
     description: "Connect professionally",
     gradient: "var(--color-text-primary)",
@@ -20,7 +23,7 @@ export const contactMethods: ContactMethod[] = [
   },
   {
     href: "https://github.com/modeitsch",
-    icon: Github,
+    icon: GithubLogoIcon,
     title: "GitHub",
     description: "Check out my code",
     gradient: "var(--color-surface-elevated)",
@@ -28,7 +31,7 @@ export const contactMethods: ContactMethod[] = [
   },
   {
     href: "https://twitter.com/modeitsch",
-    icon: Twitter,
+    icon: TwitterLogoIcon,
     title: "Twitter",
     description: "Follow my journey",
     gradient: "var(--color-accent-alt)",

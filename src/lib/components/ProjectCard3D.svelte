@@ -1,7 +1,10 @@
 <script>
   import { onMount } from 'svelte';
   import { browser } from '$app/environment';
-  import { Github, ExternalLink, ArrowRight, Code } from 'lucide-svelte';
+  import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
+  import ArrowSquareOutIcon from 'phosphor-svelte/lib/ArrowSquareOutIcon';
+  import ArrowRightIcon from 'phosphor-svelte/lib/ArrowRightIcon';
+  import CodeIcon from 'phosphor-svelte/lib/CodeIcon';
   
   let { project, index = 0 } = $props();
 
@@ -45,7 +48,7 @@
     <div class="project-image">
       <div class="image-overlay"></div>
       <div class="project-icon">
-        <Code size={48} />
+        <CodeIcon size={48} />
       </div>
       <div class="gradient-overlay"></div>
     </div>
@@ -67,9 +70,9 @@
           rel="noopener noreferrer"
           class="project-link group/link"
         >
-          <Github size={16} />
+          <GithubLogoIcon size={16} />
           <span>Code</span>
-          <ExternalLink size={12} class="link-arrow" />
+          <ArrowSquareOutIcon size={12} class="link-arrow" />
         </a>
         <a 
           href={project.demo} 
@@ -77,9 +80,9 @@
           rel="noopener noreferrer"
           class="project-link group/link"
         >
-          <ExternalLink size={16} />
+          <ArrowSquareOutIcon size={16} />
           <span>Demo</span>
-          <ArrowRight size={12} class="link-arrow" />
+          <ArrowRightIcon size={12} class="link-arrow" />
         </a>
       </div>
     </div>

@@ -2,7 +2,13 @@
   import { page } from '$app/stores';
   import ThemePicker from './ThemePicker.svelte';
   import { playHoverSound, playClickSound } from '../stores/sound.js';
-  import { Menu, X, House, User, Briefcase, Mail, BookOpen } from 'lucide-svelte';
+  import ListIcon from 'phosphor-svelte/lib/ListIcon';
+  import XIcon from 'phosphor-svelte/lib/XIcon';
+  import HouseIcon from 'phosphor-svelte/lib/HouseIcon';
+  import UserIcon from 'phosphor-svelte/lib/UserIcon';
+  import VinylRecordIcon from 'phosphor-svelte/lib/VinylRecordIcon';
+  import EnvelopeSimpleIcon from 'phosphor-svelte/lib/EnvelopeSimpleIcon';
+  import BookOpenIcon from 'phosphor-svelte/lib/BookOpenIcon';
 
   let mobileMenuOpen = $state(false);
   let currentPath = $derived($page.url.pathname);
@@ -36,7 +42,7 @@
             class="nav-link"
             class:active={currentPath === '/'}
           >
-            <House size={16} />
+            <HouseIcon size={16} />
             <span>Home</span>
           </a>
           <a
@@ -45,7 +51,7 @@
             class="nav-link"
             class:active={currentPath === '/about'}
           >
-            <User size={16} />
+            <UserIcon size={16} />
             <span>About</span>
           </a>
           <a
@@ -54,7 +60,7 @@
             class="nav-link"
             class:active={currentPath === '/projects'}
           >
-            <Briefcase size={16} />
+            <VinylRecordIcon size={16} />
             <span>Projects</span>
           </a>
           <a
@@ -63,7 +69,7 @@
             class="nav-link"
             class:active={currentPath.startsWith('/blog')}
           >
-            <BookOpen size={16} />
+            <BookOpenIcon size={16} />
             <span>Blog</span>
           </a>
           <a
@@ -72,7 +78,7 @@
             class="nav-link"
             class:active={currentPath === '/contact'}
           >
-            <Mail size={16} />
+            <EnvelopeSimpleIcon size={16} />
             <span>Contact</span>
           </a>
         </div>
@@ -91,9 +97,9 @@
             aria-label="Toggle mobile menu"
           >
             {#if mobileMenuOpen}
-              <X size={20} />
+              <XIcon size={20} />
             {:else}
-              <Menu size={20} />
+              <ListIcon size={20} />
             {/if}
           </button>
         </div>
@@ -109,7 +115,7 @@
           class:active={currentPath === '/'}
           onclick={closeMobileMenu}
         >
-          <House size={18} />
+          <HouseIcon size={18} />
           <span>Home</span>
         </a>
         <a
@@ -118,7 +124,7 @@
           class:active={currentPath === '/about'}
           onclick={closeMobileMenu}
         >
-          <User size={18} />
+          <UserIcon size={18} />
           <span>About</span>
         </a>
         <a
@@ -127,7 +133,7 @@
           class:active={currentPath === '/projects'}
           onclick={closeMobileMenu}
         >
-          <Briefcase size={18} />
+          <VinylRecordIcon size={18} />
           <span>Projects</span>
         </a>
         <a
@@ -136,7 +142,7 @@
           class:active={currentPath.startsWith('/blog')}
           onclick={closeMobileMenu}
         >
-          <BookOpen size={18} />
+          <BookOpenIcon size={18} />
           <span>Blog</span>
         </a>
         <a
@@ -145,7 +151,7 @@
           class:active={currentPath === '/contact'}
           onclick={closeMobileMenu}
         >
-          <Mail size={18} />
+          <EnvelopeSimpleIcon size={18} />
           <span>Contact</span>
         </a>
       </div>

@@ -1,6 +1,8 @@
 <script>
   import { page } from '$app/stores';
-  import { House, ArrowLeft, RefreshCw } from 'lucide-svelte';
+  import HouseIcon from 'phosphor-svelte/lib/HouseIcon';
+  import ArrowLeftIcon from 'phosphor-svelte/lib/ArrowLeftIcon';
+  import ArrowClockwiseIcon from 'phosphor-svelte/lib/ArrowClockwiseIcon';
 
   const isNotFound = $derived($page.status === 404);
 </script>
@@ -31,16 +33,16 @@
 
     <div class="error-actions">
       <a href="/" class="btn-primary">
-        <House size={20} />
+        <HouseIcon size={20} />
         <span>Go Home</span>
       </a>
       <button onclick={() => history.back()} class="btn-secondary">
-        <ArrowLeft size={20} />
+        <ArrowLeftIcon size={20} />
         <span>Go Back</span>
       </button>
       {#if !isNotFound}
         <button onclick={() => location.reload()} class="btn-secondary">
-          <RefreshCw size={20} />
+          <ArrowClockwiseIcon size={20} />
           <span>Try Again</span>
         </button>
       {/if}

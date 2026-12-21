@@ -1,5 +1,8 @@
 <script>
-  import { ExternalLink, Github, Play, ArrowUpRight } from 'lucide-svelte';
+  import ArrowSquareOutIcon from 'phosphor-svelte/lib/ArrowSquareOutIcon';
+  import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
+  import PlayIcon from 'phosphor-svelte/lib/PlayIcon';
+  import ArrowUpRightIcon from 'phosphor-svelte/lib/ArrowUpRightIcon';
   import { setlist } from '$lib/data';
   import { pointerGlow } from '$lib/actions/pointerGlow.js';
 
@@ -44,14 +47,14 @@
         <li class="track reveal glow-card" class:headliner={i === 0} use:pointerGlow>
           <span class="track-no" aria-hidden="true">
             <span class="no">{pad(i + 1)}</span>
-            <span class="play"><Play size={22} fill="currentColor" /></span>
+            <span class="play"><PlayIcon size={22} weight="fill" /></span>
           </span>
 
           <div class="track-main">
             <h2 class="track-title">
               <a href={mainLink(track)} target="_blank" rel="noopener noreferrer">
                 {track.title}
-                <ArrowUpRight size={20} class="track-arrow" aria-hidden="true" />
+                <ArrowUpRightIcon size={20} class="track-arrow" aria-hidden="true" />
               </a>
               {#if i === 0}<span class="badge">opener</span>{/if}
             </h2>
@@ -68,11 +71,11 @@
             <span class="track-genre">{track.genre}</span>
             <span class="track-links">
               <a href={track.github} target="_blank" rel="noopener noreferrer" aria-label="{track.title} source on GitHub">
-                <Github size={18} />
+                <GithubLogoIcon size={18} />
               </a>
               {#if track.demo}
                 <a href={track.demo} target="_blank" rel="noopener noreferrer" aria-label="{track.title} live">
-                  <ExternalLink size={18} />
+                  <ArrowSquareOutIcon size={18} />
                 </a>
               {/if}
             </span>
@@ -94,7 +97,7 @@
       </p>
       <a href="/contact" class="cta-button">
         <span>Get In Touch</span>
-        <ArrowUpRight size={16} />
+        <ArrowUpRightIcon size={16} />
       </a>
     </div>
   </div>

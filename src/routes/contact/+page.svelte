@@ -1,5 +1,8 @@
 <script>
-  import { Mail, MapPin, MessageSquare, Send } from 'lucide-svelte';
+  import EnvelopeSimpleIcon from 'phosphor-svelte/lib/EnvelopeSimpleIcon';
+  import MapPinIcon from 'phosphor-svelte/lib/MapPinIcon';
+  import ChatCircleDotsIcon from 'phosphor-svelte/lib/ChatCircleDotsIcon';
+  import PaperPlaneTiltIcon from 'phosphor-svelte/lib/PaperPlaneTiltIcon';
   import { contactMethods, faqs } from '$lib/data';
 </script>
 
@@ -20,15 +23,15 @@
       </p>
       <div class="tag-list">
         <span class="hero-tag">
-          <MessageSquare size={16} />
+          <ChatCircleDotsIcon size={16} />
           <span>Quick Response</span>
         </span>
         <span class="hero-tag">
-          <Mail size={16} />
+          <EnvelopeSimpleIcon size={16} />
           <span>Professional</span>
         </span>
         <span class="hero-tag">
-          <Send size={16} />
+          <PaperPlaneTiltIcon size={16} />
           <span>Open to Opportunities</span>
         </span>
       </div>
@@ -69,7 +72,7 @@
       <!-- Location Card -->
       <div class="location-card">
         <div class="location-icon">
-          <MapPin size={24} />
+          <MapPinIcon size={24} />
         </div>
         <div class="text-center">
           <h3 class="location-title">Location</h3>

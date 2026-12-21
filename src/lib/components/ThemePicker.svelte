@@ -1,17 +1,20 @@
 <script>
   import { theme, THEMES, setTheme } from '$lib/stores/theme.js';
-  import { Sun, Terminal, Moon, Check } from 'lucide-svelte';
+  import SunIcon from 'phosphor-svelte/lib/SunIcon';
+  import TerminalWindowIcon from 'phosphor-svelte/lib/TerminalWindowIcon';
+  import MoonIcon from 'phosphor-svelte/lib/MoonIcon';
+  import CheckIcon from 'phosphor-svelte/lib/CheckIcon';
 
   let isOpen = $state(false);
   let pickerRef;
 
   const themeIcons = {
-    backstage: Moon,
-    'backstage-light': Sun,
-    'retro-terminal': Terminal
+    backstage: MoonIcon,
+    'backstage-light': SunIcon,
+    'retro-terminal': TerminalWindowIcon
   };
 
-  let CurrentThemeIcon = $derived(themeIcons[$theme] ?? Moon);
+  let CurrentThemeIcon = $derived(themeIcons[$theme] ?? MoonIcon);
 
   function handleClickOutside(event) {
     if (pickerRef && !pickerRef.contains(event.target)) {
@@ -70,7 +73,7 @@
             <span class="theme-desc">{config.description}</span>
           </div>
           {#if $theme === key}
-            <Check size={16} class="check-icon" />
+            <CheckIcon size={16} class="check-icon" />
           {/if}
         </button>
       {/each}

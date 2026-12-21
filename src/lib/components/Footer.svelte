@@ -1,5 +1,7 @@
 <script>
-  import { Github, Linkedin, Mail } from 'lucide-svelte';
+  import GithubLogoIcon from 'phosphor-svelte/lib/GithubLogoIcon';
+  import LinkedinLogoIcon from 'phosphor-svelte/lib/LinkedinLogoIcon';
+  import EnvelopeSimpleIcon from 'phosphor-svelte/lib/EnvelopeSimpleIcon';
 </script>
 
 <footer class="footer">
@@ -50,7 +52,7 @@
             class="social-link"
             aria-label="GitHub"
           >
-            <Github size={20} />
+            <GithubLogoIcon size={20} />
           </a>
 
           <a
@@ -60,7 +62,7 @@
             class="social-link"
             aria-label="LinkedIn"
           >
-            <Linkedin size={20} />
+            <LinkedinLogoIcon size={20} />
           </a>
 
           <a
@@ -68,7 +70,7 @@
             class="social-link"
             aria-label="Email"
           >
-            <Mail size={20} />
+            <EnvelopeSimpleIcon size={20} />
           </a>
         </div>
       </div>
