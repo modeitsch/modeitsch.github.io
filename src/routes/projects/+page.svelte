@@ -74,7 +74,9 @@
   .cta-card {
     max-width: 48rem;
     margin: 0 auto;
-    background: var(--color-accent);
+    background: var(--color-accent-fill);
+    border: 2px solid var(--color-text-primary);
+    box-shadow: 10px 10px 0 var(--color-text-primary);
     border-radius: 1.5rem;
     padding: 3rem 2rem;
     text-align: center;
@@ -83,14 +85,16 @@
   .cta-title {
     font-family: var(--font-heading);
     font-size: clamp(1.5rem, 4vw, 2rem);
-    font-weight: 700;
-    color: white;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--color-on-accent);
     margin-bottom: 1rem;
   }
 
   .cta-description {
     font-size: 1.125rem;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--color-on-accent);
+    opacity: 0.85;
     margin-bottom: 2rem;
     max-width: 36rem;
     margin-left: auto;
@@ -102,10 +106,10 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.875rem 1.5rem;
-    background: white;
-    color: var(--color-accent);
-    font-weight: 600;
-    border-radius: 0.75rem;
+    background: var(--color-on-accent);
+    color: var(--color-accent-fill);
+    font-weight: 700;
+    border-radius: 999px;
     transition: all 150ms ease;
   }
 

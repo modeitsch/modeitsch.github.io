@@ -1,18 +1,17 @@
 <script>
-  import { theme, THEMES, setTheme, currentTheme } from '$lib/stores/theme.js';
-  import { Sun, SunMoon, Terminal, Moon, Check } from 'lucide-svelte';
+  import { theme, THEMES, setTheme } from '$lib/stores/theme.js';
+  import { Sun, Terminal, Moon, Check } from 'lucide-svelte';
 
   let isOpen = $state(false);
   let pickerRef;
 
-  let CurrentThemeIcon = $derived(themeIcons[$theme]);
-
   const themeIcons = {
-    'clean-modern': Sun,
-    'clean-modern-dark': SunMoon,
-    'retro-terminal': Terminal,
-    'midnight': Moon
+    backstage: Moon,
+    'backstage-light': Sun,
+    'retro-terminal': Terminal
   };
+
+  let CurrentThemeIcon = $derived(themeIcons[$theme] ?? Moon);
 
   function handleClickOutside(event) {
     if (pickerRef && !pickerRef.contains(event.target)) {
@@ -62,9 +61,9 @@
         >
           <div
             class="theme-preview"
-            style="--preview-bg: {config.colors.background}; --preview-accent: {config.colors.accent}; --preview-text: {config.colors.textPrimary}"
+            style="--preview-bg: {config.preview.background}; --preview-accent: {config.preview.accent}; --preview-text: {config.preview.text}"
           >
-            <OptionIcon size={16} style="color: {config.colors.textPrimary}" />
+            <OptionIcon size={16} style="color: {config.preview.text}" />
           </div>
           <div class="theme-info">
             <span class="theme-name">{config.name}</span>

@@ -55,7 +55,7 @@
         {#each contactMethods as method}
           {@const Icon = method.icon}
           <a href={method.href} class="contact-card">
-            <div class="contact-icon" style="background: {method.gradient}">
+            <div class="contact-icon" style="background: {method.gradient}; color: {method.iconColor ?? 'var(--color-on-accent)'}">
               <Icon size={24} />
             </div>
             <div>
@@ -143,9 +143,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: var(--color-on-accent);
     flex-shrink: 0;
-    background: var(--color-accent);
+    border: 1px solid var(--color-border);
+    background: var(--color-accent-fill);
   }
 
   .contact-title {
@@ -179,8 +180,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #10b981;
-    color: white;
+    background: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    color: var(--color-accent);
     flex-shrink: 0;
   }
 

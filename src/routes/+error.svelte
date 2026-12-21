@@ -1,101 +1,60 @@
 <script>
   import { page } from '$app/stores';
   import { House, ArrowLeft, RefreshCw } from 'lucide-svelte';
+
+  const isNotFound = $derived($page.status === 404);
 </script>
 
 <svelte:head>
-  <title>{$page.status} - Page Not Found | Moshe Deitsch</title>
+  <title>{$page.status} - {isNotFound ? 'Page Not Found' : 'Error'} | Moshe Deitsch</title>
   <meta name="description" content="The page you're looking for doesn't exist or has been moved." />
 </svelte:head>
 
-<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 via-white to-blue-50 dark:from-gray-900 dark:via-gray-900 dark:to-blue-900 px-4">
-  <div class="text-center max-w-2xl mx-auto">
-    <!-- Animated 404 number -->
-    <div class="relative mb-8">
-      <h1 class="text-[12rem] md:text-[16rem] font-bold text-gray-100 dark:text-gray-800 select-none leading-none">
-        {$page.status}
-      </h1>
-      <div class="absolute inset-0 flex items-center justify-center">
-        <span class="text-6xl md:text-8xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-clip-text text-transparent animate-gradient">
-          {$page.status}
-        </span>
-      </div>
-    </div>
+<div class="error-page">
+  <div class="error-inner">
+    <p class="eyebrow">{isNotFound ? 'feedback loop' : 'blown fuse'}</p>
 
-    <!-- Error message -->
-    <div class="space-y-4 mb-12">
-      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
-        {#if $page.status === 404}
-          Oops! Page Not Found
-        {:else}
-          Something Went Wrong
-        {/if}
-      </h2>
-      <p class="text-lg text-gray-600 dark:text-gray-400 max-w-md mx-auto">
-        {#if $page.status === 404}
-          The page you're looking for doesn't exist or has been moved.
-          Let's get you back on track.
-        {:else}
-          {$page.error?.message || "An unexpected error occurred. Please try again."}
-        {/if}
-      </p>
-    </div>
+    <h1 class="error-code" aria-label="Error {$page.status}">
+      {$page.status}<span class="cursor" aria-hidden="true"></span>
+    </h1>
 
-    <!-- Decorative elements -->
-    <div class="flex justify-center gap-2 mb-12">
-      {#each Array(5) as _, i}
-        <div
-          class="w-2 h-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 animate-bounce"
-          style="animation-delay: {i * 0.1}s"
-        ></div>
-      {/each}
-    </div>
+    <h2 class="error-title">
+      {isNotFound ? 'This track isn\u2019t on the setlist' : 'Something went wrong'}
+    </h2>
+    <p class="error-text">
+      {#if isNotFound}
+        The page you're looking for doesn't exist or has been moved. Let's get you back on stage.
+      {:else}
+        {$page.error?.message || 'An unexpected error occurred. Please try again.'}
+      {/if}
+    </p>
 
-    <!-- Action buttons -->
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <a
-        href="/"
-        class="btn-primary inline-flex items-center justify-center space-x-2 group"
-      >
+    <div class="error-actions">
+      <a href="/" class="btn-primary">
         <House size={20} />
         <span>Go Home</span>
       </a>
-      <button
-        onclick={() => history.back()}
-        class="btn-secondary inline-flex items-center justify-center space-x-2 group"
-      >
-        <ArrowLeft size={20} class="group-hover:-translate-x-1 transition-transform" />
+      <button onclick={() => history.back()} class="btn-secondary">
+        <ArrowLeft size={20} />
         <span>Go Back</span>
       </button>
-      <button
-        onclick={() => location.reload()}
-        class="btn-secondary inline-flex items-center justify-center space-x-2 group"
-      >
-        <RefreshCw size={20} class="group-hover:rotate-180 transition-transform duration-500" />
-        <span>Try Again</span>
-      </button>
+      {#if !isNotFound}
+        <button onclick={() => location.reload()} class="btn-secondary">
+          <RefreshCw size={20} />
+          <span>Try Again</span>
+        </button>
+      {/if}
     </div>
 
-    <!-- Lost in code joke -->
-    <div class="mt-16 p-6 bg-gray-100 dark:bg-gray-800 rounded-2xl border border-gray-200 dark:border-gray-700">
-      <code class="text-sm text-gray-600 dark:text-gray-400 font-mono">
-        <span class="text-blue-600 dark:text-blue-400">if</span> (lost) {"{"}<br />
-        &nbsp;&nbsp;<span class="text-purple-600 dark:text-purple-400">return</span> <span class="text-green-600 dark:text-green-400">"/"</span>;<br />
-        {"}"}
-      </code>
-    </div>
+    <pre class="error-code-block"><code><span class="kw">if</span> (lost) {'{'}
+  <span class="kw">return</span> <span class="str">"/"</span>;
+{'}'}</code></pre>
 
-    <!-- Quick links -->
-    <div class="mt-12">
-      <p class="text-sm text-gray-500 dark:text-gray-400 mb-4">Or check out these pages:</p>
-      <div class="flex flex-wrap justify-center gap-3">
+    <div class="error-links">
+      <p class="eyebrow">or try</p>
+      <div class="tech-tags">
         {#each ['About', 'Projects', 'Blog', 'Contact'] as link}
-          <a
-            href="/{link.toLowerCase()}"
-            class="px-4 py-2 text-sm font-medium text-gray-600 dark:text-gray-300 bg-white dark:bg-gray-800 rounded-full border border-gray-200 dark:border-gray-700 hover:border-blue-300 dark:hover:border-blue-600 hover:text-blue-600 dark:hover:text-blue-400 transition-all duration-200"
-          >
-            {link}
-          </a>
+          <a href="/{link.toLowerCase()}" class="tech-tag">{link}</a>
         {/each}
       </div>
     </div>
@@ -103,17 +62,72 @@
 </div>
 
 <style>
-  @keyframes gradient {
-    0%, 100% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
+  .error-page {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1rem;
+    text-align: center;
   }
 
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradient 3s ease infinite;
+  .error-inner {
+    max-width: 40rem;
+  }
+
+  .error-code {
+    font-family: var(--font-heading);
+    font-size: clamp(6rem, 22vw, 12rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--color-accent);
+    margin: 0.5rem 0 1.5rem;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 0.1em;
+    height: 0.75em;
+    margin-left: 0.05em;
+    background: var(--color-accent-alt);
+    animation: blink 1.1s step-end infinite;
+  }
+
+  .error-title {
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+
+  .error-text {
+    color: var(--color-text-secondary);
+    font-size: 1.125rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+
+  .error-code-block {
+    display: inline-block;
+    text-align: left;
+    margin-top: 3rem;
+  }
+
+  .kw { color: var(--color-accent-alt); }
+  .str { color: var(--color-accent); }
+
+  .error-links {
+    margin-top: 3rem;
+  }
+
+  .error-links .eyebrow {
+    margin-bottom: 1rem;
   }
 </style>

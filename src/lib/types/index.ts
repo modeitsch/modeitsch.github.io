@@ -30,7 +30,10 @@ export interface ContactMethod {
   icon: ComponentType<SvelteComponent>;
   title: string;
   description: string;
+  /** CSS background for the icon tile */
   gradient: string;
+  /** CSS color for the icon on that tile */
+  iconColor?: string;
 }
 
 // FAQ type for contact page

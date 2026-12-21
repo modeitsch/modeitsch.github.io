@@ -1,5 +1,5 @@
 <script>
-  import { ArrowRight, Github, ExternalLink, Guitar, MapPin } from 'lucide-svelte';
+  import { ArrowRight, Github, ExternalLink, Guitar } from 'lucide-svelte';
   import SkillCard from '$lib/components/SkillCard.svelte';
   import ProjectCard from '$lib/components/ProjectCard.svelte';
   import GitHubStats from '$lib/components/GitHubStats.svelte';
@@ -23,20 +23,18 @@
       <div class="hero-content">
         <!-- Content -->
         <div class="hero-text">
-          <p class="hero-location">
-            <MapPin size={16} />
-            <span>Localhost</span>
-          </p>
+          <p class="eyebrow hero-eyebrow">localhost &middot; full-stack developer</p>
 
           <h1 class="hero-title">
-            Hi, I'm<br />
-            <span class="text-accent">Moshe Deitsch</span>
+            <span class="hero-hi">Hi, I'm</span>
+            <span class="hero-name">Moshe</span>
+            <span class="hero-name hero-name-accent">Deitsch<span class="cursor" aria-hidden="true"></span></span>
           </h1>
 
           <p class="hero-tagline">
-            Coding for breakfast, coding for lunch...
-            <span class="inline-flex items-center gap-2">
-              <Guitar size={20} class="text-accent" />
+            Coding for breakfast, coding for lunch&hellip;
+            <span class="hero-brunch">
+              <Guitar size={20} aria-hidden="true" />
               <span>playing guitar for brunch</span>
             </span>
           </p>
@@ -61,12 +59,18 @@
 
         <!-- Profile Image -->
         <div class="hero-image">
-          <div class="profile-container">
-            <LazyImage
-              src="https://avatars.githubusercontent.com/u/41856538?v=4"
-              alt="Moshe Deitsch"
-              className="w-full h-full"
-            />
+          <div class="profile-sticker">
+            <div class="profile-container">
+              <LazyImage
+                src="https://avatars.githubusercontent.com/u/41856538?v=4"
+                alt="Moshe Deitsch"
+                className="w-full h-full"
+              />
+            </div>
+            <span class="now-playing" aria-hidden="true">
+              <span class="eq"><i></i><i></i><i></i></span>
+              now playing: <b>git push</b>
+            </span>
           </div>
         </div>
       </div>
@@ -74,11 +78,27 @@
   </div>
 </section>
 
+<!-- Tech ticker -->
+<div class="ticker-wrap">
+<div class="ticker" aria-label="Technologies I work with">
+  <div class="ticker-track">
+    {#each [0, 1] as copy}
+      <ul class="ticker-list" aria-hidden={copy === 1}>
+        {#each techStackPreview as tech}
+          <li>{tech}</li>
+        {/each}
+      </ul>
+    {/each}
+  </div>
+</div>
+</div>
+
 <!-- Skills Section -->
 <section class="section" aria-labelledby="skills-heading">
   <div class="container mx-auto px-4">
     <div class="max-w-6xl mx-auto">
       <div class="section-header">
+        <p class="eyebrow">what I do</p>
         <h2 id="skills-heading" class="section-title">
           What I <span class="text-accent">Specialize</span> In
         </h2>
@@ -92,16 +112,6 @@
           <SkillCard {skill} />
         {/each}
       </div>
-
-      <!-- Tech Stack Preview -->
-      <div class="tech-stack">
-        <p class="tech-label">Technologies I work with</p>
-        <div class="tech-tags">
-          {#each techStackPreview as tech}
-            <span class="tech-tag">{tech}</span>
-          {/each}
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -111,6 +121,7 @@
   <div class="container mx-auto px-4">
     <div class="max-w-6xl mx-auto">
       <div class="section-header">
+        <p class="eyebrow">selected work</p>
         <h2 class="section-title">
           Featured <span class="text-accent">Projects</span>
         </h2>
@@ -140,6 +151,7 @@
   <div class="container mx-auto px-4">
     <div class="max-w-4xl mx-auto">
       <div class="section-header">
+        <p class="eyebrow">git log</p>
         <h2 class="section-title">
           Latest <span class="text-accent">Activity</span>
         </h2>
@@ -159,8 +171,9 @@
 <section class="section section-alt">
   <div class="container mx-auto px-4">
     <div class="max-w-4xl mx-auto text-center">
+      <p class="eyebrow">encore</p>
       <h2 class="section-title mb-4">
-        Let's Create Something Amazing
+        Let's build something <span class="text-accent">loud</span>
       </h2>
       <p class="section-subtitle mb-8">
         Have a project in mind? Let's discuss how we can bring your ideas to life with modern web technologies.
@@ -213,22 +226,59 @@
     }
   }
 
-  .hero-location {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--color-accent);
-    font-weight: 500;
-    margin-bottom: 1rem;
+  .hero-eyebrow {
+    margin-bottom: 1.25rem;
   }
 
   .hero-title {
     font-family: var(--font-heading);
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
-    font-weight: 700;
-    line-height: 1.1;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
     color: var(--color-text-primary);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-hi {
+    display: block;
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: 0;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-secondary);
+  }
+
+  .hero-name {
+    display: block;
+    font-size: clamp(3rem, 10vw, 6.25rem);
+  }
+
+  .hero-name-accent {
+    color: var(--color-accent);
+  }
+
+  /* Blinking block cursor after the name */
+  .cursor {
+    display: inline-block;
+    width: 0.12em;
+    height: 0.8em;
+    margin-left: 0.08em;
+    vertical-align: -0.02em;
+    background: var(--color-accent-alt);
+    animation: blink 1.1s step-end infinite;
+  }
+
+  .hero-brunch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-primary);
+    font-weight: 600;
+  }
+
+  .hero-brunch :global(svg) {
+    color: var(--color-accent-alt);
   }
 
   .hero-tagline {
@@ -276,34 +326,135 @@
     flex-shrink: 0;
   }
 
+  /* Photo as a tilted sticker with a hard lime shadow */
+  .profile-sticker {
+    position: relative;
+    transform: rotate(3deg);
+    transition: transform 300ms ease;
+  }
+
+  .profile-sticker:hover {
+    transform: rotate(0deg);
+  }
+
   .profile-container {
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
+    width: 260px;
+    height: 300px;
+    border-radius: 1.5rem;
     overflow: hidden;
-    border: 4px solid var(--color-surface);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+    border: 2px solid var(--color-text-primary);
+    box-shadow: 12px 12px 0 var(--color-accent-fill);
+    background: var(--color-surface);
   }
 
   @media (min-width: 768px) {
     .profile-container {
-      width: 360px;
-      height: 360px;
+      width: 340px;
+      height: 400px;
     }
+  }
+
+  .now-playing {
+    position: absolute;
+    left: -1.25rem;
+    bottom: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: var(--color-text-primary);
+    color: var(--color-background);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    transform: rotate(-6deg);
+    white-space: nowrap;
+  }
+
+  .now-playing b {
+    color: var(--color-background);
+  }
+
+  /* Tiny equalizer bars */
+  .eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+  }
+
+  .eq i {
+    width: 3px;
+    background: var(--color-accent-fill);
+    animation: eq 0.9s ease-in-out infinite;
+  }
+
+  .eq i:nth-child(2) { animation-delay: -0.3s; }
+  .eq i:nth-child(3) { animation-delay: -0.6s; }
+
+  @keyframes eq {
+    0%, 100% { height: 30%; }
+    50% { height: 100%; }
+  }
+
+  /* Scrolling tech band under the hero */
+  .ticker-wrap {
+    overflow: hidden;
+    padding: 1.5rem 0;
+  }
+
+  .ticker {
+    overflow: hidden;
+    background: var(--color-accent-fill);
+    color: var(--color-on-accent);
+    border-block: 2px solid var(--color-text-primary);
+    transform: rotate(-1.5deg) scale(1.02);
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker 32s linear infinite;
+  }
+
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+
+  .ticker-list {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0.9rem 0;
+  }
+
+  .ticker-list li {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding: 0 1.5rem;
+  }
+
+  .ticker-list li::after {
+    content: '\2726';
+    margin-left: 3rem;
+    font-size: 0.875rem;
+    vertical-align: 0.15em;
+  }
+
+  @keyframes ticker {
+    to { transform: translateX(-50%); }
   }
 
   .section-header {
     margin-bottom: 4rem;
   }
 
-  .tech-stack {
-    margin-top: 4rem;
-    text-align: center;
+  .section-header .eyebrow,
+  .text-center > .eyebrow {
+    margin-bottom: 0.75rem;
   }
 
-  .tech-label {
-    font-size: 0.875rem;
-    color: var(--color-text-muted);
-    margin-bottom: 1.5rem;
-  }
 </style>

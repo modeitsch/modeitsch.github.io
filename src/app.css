@@ -7,6 +7,9 @@
   --color-surface-elevated: var(--color-surface-elevated);
   --color-accent: var(--color-accent);
   --color-accent-hover: var(--color-accent-hover);
+  --color-accent-fill: var(--color-accent-fill);
+  --color-on-accent: var(--color-on-accent);
+  --color-accent-alt: var(--color-accent-alt);
   --color-text-primary: var(--color-text-primary);
   --color-text-secondary: var(--color-text-secondary);
   --color-text-muted: var(--color-text-muted);
@@ -20,35 +23,89 @@
   --shadow-theme-lg: var(--shadow-lg);
 }
 
-/* ===== CSS CUSTOM PROPERTIES (Default: Clean Modern) ===== */
-:root {
-  /* Colors - set by theme.js, these are fallback defaults */
-  --color-background: #FAF9F6;
-  --color-background-secondary: #F0EDE8;
-  --color-text-primary: #36454F;
-  --color-text-secondary: #5A6A75;
-  --color-text-muted: #8A9AA5;
-  --color-accent: #E2725B;
-  --color-accent-hover: #D4614A;
-  --color-surface: #FFFFFF;
-  --color-surface-elevated: #FFFFFF;
-  --color-border: rgba(54, 69, 79, 0.12);
-  --color-border-hover: rgba(54, 69, 79, 0.25);
-  --color-shadow: 54, 69, 79;
+/* ===== THEMES =====
+   Colors and fonts for every theme live here. theme.js only switches the
+   `theme-*` class on <html>; :root is Backstage (dark), the default.
+   --color-accent       accent for text and links (readable on the background)
+   --color-accent-fill  accent for filled buttons, badges and highlights
+   --color-on-accent    text color on top of --color-accent-fill
+   --color-accent-alt   small "amp-red" touches
+*/
+:root,
+html.theme-backstage {
+  color-scheme: dark;
+  --color-background: #0E0F0C;
+  --color-background-secondary: #141612;
+  --color-surface: #181A15;
+  --color-surface-elevated: #20231C;
+  --color-text-primary: #ECEEE6;
+  --color-text-secondary: #B4B9AB;
+  --color-text-muted: #8C9183;
+  --color-accent: #C8F548;
+  --color-accent-hover: #DBFF73;
+  --color-accent-fill: #C8F548;
+  --color-on-accent: #0E0F0C;
+  --color-accent-alt: #FF5C39;
+  --color-border: rgba(236, 238, 230, 0.1);
+  --color-border-hover: rgba(236, 238, 230, 0.24);
+  --color-shadow: 0, 0, 0;
+  --grain-opacity: 0.06;
 
-  /* Typography - set by theme.js */
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-heading: 'Unbounded', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Familjen Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(var(--color-shadow), 0.05);
-  --shadow-md: 0 4px 6px rgba(var(--color-shadow), 0.07);
-  --shadow-lg: 0 10px 25px rgba(var(--color-shadow), 0.1);
+  --shadow-sm: 0 1px 2px rgba(var(--color-shadow), 0.3);
+  --shadow-md: 0 6px 18px rgba(var(--color-shadow), 0.35);
+  --shadow-lg: 0 18px 40px rgba(var(--color-shadow), 0.45);
 
-  /* Transitions */
   --transition-fast: 150ms ease;
   --transition-normal: 250ms ease;
+}
+
+html.theme-backstage-light {
+  color-scheme: light;
+  --color-background: #F2F1EA;
+  --color-background-secondary: #E8E7DE;
+  --color-surface: #FBFAF5;
+  --color-surface-elevated: #FFFFFF;
+  --color-text-primary: #121410;
+  --color-text-secondary: #3F443A;
+  --color-text-muted: #6A6F63;
+  --color-accent: #3F6400;
+  --color-accent-hover: #2E4A00;
+  --color-accent-fill: #C8F548;
+  --color-on-accent: #0E0F0C;
+  --color-accent-alt: #D9401F;
+  --color-border: rgba(18, 20, 16, 0.12);
+  --color-border-hover: rgba(18, 20, 16, 0.3);
+  --color-shadow: 18, 20, 16;
+  --grain-opacity: 0.035;
+  --shadow-sm: 0 1px 2px rgba(var(--color-shadow), 0.06);
+  --shadow-md: 0 6px 16px rgba(var(--color-shadow), 0.08);
+  --shadow-lg: 0 18px 36px rgba(var(--color-shadow), 0.12);
+}
+
+html.theme-retro-terminal {
+  color-scheme: dark;
+  --color-background: #0D0208;
+  --color-background-secondary: #1A0F12;
+  --color-surface: #0D0208;
+  --color-surface-elevated: #1A0F12;
+  --color-text-primary: #33FF33;
+  --color-text-secondary: #22CC22;
+  --color-text-muted: #1A991A;
+  --color-accent: #33FF33;
+  --color-accent-hover: #55FF55;
+  --color-accent-fill: #33FF33;
+  --color-on-accent: #0D0208;
+  --color-accent-alt: #33FF33;
+  --color-border: rgba(51, 255, 51, 0.25);
+  --color-border-hover: rgba(51, 255, 51, 0.5);
+  --color-shadow: 51, 255, 51;
+  --grain-opacity: 0;
+  --font-heading: 'JetBrains Mono', monospace;
+  --font-body: 'JetBrains Mono', monospace;
 }
 
 /* ===== BASE STYLES ===== */
@@ -60,15 +117,48 @@ body {
   background-color: var(--color-background);
   color: var(--color-text-primary);
   font-family: var(--font-body);
+  font-size: 1.0625rem;
   transition: background-color var(--transition-normal),
               color var(--transition-normal);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Faint film grain over everything, like a stage under lights */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--color-text-primary);
-  line-height: 1.2;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Small mono label above headings: `// about` */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.eyebrow::before {
+  content: '// ';
+  color: var(--color-accent);
 }
 
 /* ===== CARDS ===== */
@@ -88,12 +178,14 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ===== BUTTONS ===== */
 .btn-primary {
-  background-color: var(--color-accent);
-  color: white;
-  font-weight: 500;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
-  transition: background-color var(--transition-fast);
+  background-color: var(--color-accent-fill);
+  color: var(--color-on-accent);
+  font-weight: 700;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  transition: background-color var(--transition-fast),
+              transform var(--transition-fast),
+              box-shadow var(--transition-fast);
   text-decoration: none;
   display: inline-flex;
   align-items: center;
@@ -103,16 +195,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-primary:hover {
-  background-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--color-text-primary);
 }
 
 .btn-secondary {
   background-color: var(--color-surface);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border);
-  font-weight: 500;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.5rem;
+  font-weight: 600;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
   transition: background-color var(--transition-fast),
               border-color var(--transition-fast);
   text-decoration: none;
@@ -123,13 +217,22 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-background-secondary);
-  border-color: var(--color-border-hover);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface-elevated);
+  border-color: var(--color-text-primary);
 }
 
-/* ===== GRADIENT TEXT (simplified, no animation) ===== */
+/* ===== ACCENT TEXT =====
+   Old name kept so existing markup keeps working. On the dark theme the word
+   turns lime; on the light theme it gets a lime highlighter stroke instead. */
 .gradient-text {
   color: var(--color-accent);
+}
+
+html.theme-backstage-light .gradient-text {
+  color: var(--color-text-primary);
+  background: linear-gradient(transparent 58%, var(--color-accent-fill) 58%, var(--color-accent-fill) 92%, transparent 92%);
+  padding: 0 0.1em;
 }
 
 /* ===== SCROLLBAR ===== */
@@ -181,12 +284,12 @@ pre code {
 
 /* Syntax highlighting */
 pre code .comment { color: #6b7280; font-style: italic; }
-pre code .keyword { color: #f97316; }
-pre code .string { color: #34d399; }
-pre code .number { color: #fbbf24; }
-pre code .function { color: #60a5fa; }
-pre code .class-name { color: #f472b6; }
-pre code .operator { color: #a78bfa; }
+pre code .keyword { color: #FF5C39; }
+pre code .string { color: #C8F548; }
+pre code .number { color: #FFC93C; }
+pre code .function { color: #7FD4FF; }
+pre code .class-name { color: #FF8FB1; }
+pre code .operator { color: #B4B9AB; }
 pre code .punctuation { color: #9ca3af; }
 
 /* ===== PAGE TRANSITIONS ===== */
@@ -238,15 +341,6 @@ pre code .punctuation { color: #9ca3af; }
   animation: blink 1s step-end infinite;
 }
 
-/* ===== MIDNIGHT THEME EFFECTS ===== */
-.theme-midnight .card {
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.05);
-}
-
-.theme-midnight .card:hover {
-  box-shadow: 0 0 30px rgba(139, 92, 246, 0.1);
-}
-
 /* ===== ACCESSIBILITY ===== */
 *:focus-visible {
   outline: 2px solid var(--color-accent);
@@ -265,8 +359,8 @@ pre code .punctuation { color: #9ca3af; }
   position: absolute;
   top: -40px;
   left: 8px;
-  background: var(--color-accent);
-  color: white;
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent);
   padding: 8px 16px;
   text-decoration: none;
   border-radius: 4px;
@@ -358,8 +452,9 @@ input::placeholder, textarea::placeholder {
 
 .section-title {
   font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 800;
+  text-transform: uppercase;
   color: var(--color-text-primary);
   margin-bottom: 1rem;
 }
@@ -378,8 +473,9 @@ input::placeholder, textarea::placeholder {
 
 .page-title {
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 6vw, 4rem);
-  font-weight: 700;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800;
+  text-transform: uppercase;
   color: var(--color-text-primary);
   margin-bottom: 1.5rem;
 }
@@ -418,10 +514,11 @@ input::placeholder, textarea::placeholder {
 }
 
 .tech-tag {
-  padding: 0.5rem 1rem;
+  padding: 0.45rem 0.9rem;
   background: var(--color-surface);
   color: var(--color-text-secondary);
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
   font-weight: 500;
   border-radius: 9999px;
   border: 1px solid var(--color-border);
@@ -430,6 +527,7 @@ input::placeholder, textarea::placeholder {
 
 .tech-tag:hover {
   border-color: var(--color-accent);
+  color: var(--color-text-primary);
 }
 
 /* ===== UTILITIES ===== */

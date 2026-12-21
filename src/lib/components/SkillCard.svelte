@@ -30,12 +30,12 @@
     width: 64px;
     height: 64px;
     margin: 0 auto 1.5rem;
-    background: var(--color-accent);
+    background: var(--color-accent-fill);
     border-radius: 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: white;
+    color: var(--color-on-accent);
   }
 
   .skill-title {

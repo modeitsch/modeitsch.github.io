@@ -8,8 +8,8 @@
     "deploy": "npm run build && gh-pages -d build --dotfiles"
   },
   "dependencies": {
-    "@tailwindcss/postcss": "^4.2.1",
-    "@tailwindcss/vite": "^4.2.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/vite": "^4.3.5",
     "lucide-svelte": "^0.577.0",
     "marked": "^17.0.4"
   },

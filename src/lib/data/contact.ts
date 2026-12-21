@@ -7,28 +7,32 @@ export const contactMethods: ContactMethod[] = [
     icon: Mail,
     title: "Email",
     description: "moshedeitsch [at] outlook [dot] com",
-    gradient: "from-blue-500 to-blue-600"
+    gradient: "var(--color-accent-fill)",
+    iconColor: "var(--color-on-accent)"
   },
   {
     href: "https://linkedin.com/in/moshe-deitsch",
     icon: Linkedin,
     title: "LinkedIn",
     description: "Connect professionally",
-    gradient: "from-blue-600 to-blue-700"
+    gradient: "var(--color-text-primary)",
+    iconColor: "var(--color-background)"
   },
   {
     href: "https://github.com/modeitsch",
     icon: Github,
     title: "GitHub",
     description: "Check out my code",
-    gradient: "from-gray-700 to-gray-900"
+    gradient: "var(--color-surface-elevated)",
+    iconColor: "var(--color-text-primary)"
   },
   {
     href: "https://twitter.com/modeitsch",
     icon: Twitter,
     title: "Twitter",
     description: "Follow my journey",
-    gradient: "from-sky-400 to-sky-500"
+    gradient: "var(--color-accent-alt)",
+    iconColor: "#0E0F0C"
   }
 ];
 
