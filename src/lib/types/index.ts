@@ -13,7 +13,12 @@ export interface Project {
   description: string;
   tech: string[];
   github: string;
-  demo: string;
+  /** Live site or package page; leave out if there is none */
+  demo?: string;
+  /** Year the project started (shown where a track length would be) */
+  year?: string;
+  /** Main language, shown as the track's "genre" */
+  genre?: string;
 }
 
 // Experience type for about page
