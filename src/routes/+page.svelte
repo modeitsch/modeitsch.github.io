@@ -6,6 +6,11 @@
   import GitHubActivity from '$lib/components/GitHubActivity.svelte';
   import LazyImage from '$lib/components/LazyImage.svelte';
   import { homeSkills, featuredProjects, techStackPreview } from '$lib/data';
+  import { pointerGlow } from '$lib/actions/pointerGlow.js';
+
+  // Each letter of the name is its own span so it can drop in and be "plucked"
+  const firstName = 'Moshe'.split('');
+  const lastName = 'Deitsch'.split('');
 
   const skills = homeSkills;
   const projects = featuredProjects;
@@ -17,7 +22,7 @@
 </svelte:head>
 
 <!-- Hero Section -->
-<section class="hero-section" role="banner" aria-label="Hero section with introduction">
+<section class="hero-section" role="banner" aria-label="Hero section with introduction" use:pointerGlow>
   <div class="container mx-auto px-4">
     <div class="max-w-6xl mx-auto">
       <div class="hero-content">
@@ -25,10 +30,18 @@
         <div class="hero-text">
           <p class="eyebrow hero-eyebrow">localhost &middot; full-stack developer</p>
 
-          <h1 class="hero-title">
-            <span class="hero-hi">Hi, I'm</span>
-            <span class="hero-name">Moshe</span>
-            <span class="hero-name hero-name-accent">Deitsch<span class="cursor" aria-hidden="true"></span></span>
+          <h1 class="hero-title" aria-label="Hi, I'm Moshe Deitsch">
+            <span class="hero-hi" aria-hidden="true">Hi, I'm</span>
+            <span class="hero-name" aria-hidden="true">
+              {#each firstName as char, i}
+                <span class="letter" style="--i: {i}"><span class="letter-in">{char}</span></span>
+              {/each}
+            </span>
+            <span class="hero-name hero-name-accent" aria-hidden="true">
+              {#each lastName as char, i}
+                <span class="letter" style="--i: {i + firstName.length}"><span class="letter-in">{char}</span></span>
+              {/each}<span class="cursor"></span>
+            </span>
           </h1>
 
           <p class="hero-tagline">
@@ -97,7 +110,7 @@
 <section class="section" aria-labelledby="skills-heading">
   <div class="container mx-auto px-4">
     <div class="max-w-6xl mx-auto">
-      <div class="section-header">
+      <div class="section-header reveal">
         <p class="eyebrow">what I do</p>
         <h2 id="skills-heading" class="section-title">
           What I <span class="text-accent">Specialize</span> In
@@ -116,11 +129,17 @@
   </div>
 </section>
 
+<!-- Giant faded words that slide sideways as you scroll -->
+<div class="scroll-words" aria-hidden="true">
+  <p class="scroll-row scroll-row-left">Write code <span>&#10022;</span> Play loud <span>&#10022;</span> Write code <span>&#10022;</span> Play loud</p>
+  <p class="scroll-row scroll-row-right">Ship it <span>&#10022;</span> Tune it <span>&#10022;</span> Ship it <span>&#10022;</span> Tune it</p>
+</div>
+
 <!-- Projects Section -->
 <section id="projects" class="section section-alt">
   <div class="container mx-auto px-4">
     <div class="max-w-6xl mx-auto">
-      <div class="section-header">
+      <div class="section-header reveal">
         <p class="eyebrow">selected work</p>
         <h2 class="section-title">
           Featured <span class="text-accent">Projects</span>
@@ -150,7 +169,7 @@
 <section class="section">
   <div class="container mx-auto px-4">
     <div class="max-w-4xl mx-auto">
-      <div class="section-header">
+      <div class="section-header reveal">
         <p class="eyebrow">git log</p>
         <h2 class="section-title">
           Latest <span class="text-accent">Activity</span>
@@ -196,9 +215,122 @@
 
 <style>
   .hero-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
     min-height: 100vh;
     display: flex;
     align-items: center;
+  }
+
+  /* Stage spotlight: follows the cursor (pointerGlow), parks top-right otherwise */
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        circle 520px at var(--mx, 78%) var(--my, 30%),
+        color-mix(in srgb, var(--color-accent-fill) 16%, transparent),
+        color-mix(in srgb, var(--color-accent-fill) 5%, transparent) 45%,
+        transparent 70%
+      );
+    transition: background-position 200ms ease;
+  }
+
+  /* Letters drop in one by one... */
+  .letter {
+    display: inline-block;
+    transform-origin: 50% 100%;
+  }
+
+  .letter-in {
+    display: inline-block;
+    animation: drop-in 700ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+    animation-delay: calc(150ms + var(--i) * 55ms);
+  }
+
+  @keyframes drop-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.7em) rotate(-12deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ...and vibrate like a plucked string when hovered */
+  .letter:hover {
+    animation: pluck 600ms ease-out;
+    color: var(--color-accent-alt);
+  }
+
+  @keyframes pluck {
+    0% { transform: none; }
+    15% { transform: translateY(-0.12em) skewX(-8deg); }
+    30% { transform: translateY(0.06em) skewX(6deg); }
+    45% { transform: translateY(-0.04em) skewX(-4deg); }
+    60% { transform: translateY(0.02em) skewX(2deg); }
+    100% { transform: none; }
+  }
+
+  /* Huge outline words, moved by scroll position (pure CSS) */
+  .scroll-words {
+    overflow: hidden;
+    padding: 3rem 0 1rem;
+    pointer-events: none;
+  }
+
+  .scroll-row {
+    margin: 0;
+    white-space: nowrap;
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: clamp(3.5rem, 11vw, 9rem);
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    /* solid low-contrast fill (outlined text shows stray strokes inside
+       letters with variable fonts) */
+    color: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+  }
+
+  .scroll-row span {
+    color: var(--color-accent-fill);
+    font-size: 0.5em;
+    vertical-align: 0.35em;
+  }
+
+  .scroll-row-right {
+    color: color-mix(in srgb, var(--color-accent-fill) 22%, transparent);
+    transform: translateX(-30%);
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .scroll-row {
+        animation: slide-left linear both;
+        animation-timeline: view();
+      }
+
+      .scroll-row-right {
+        animation-name: slide-right;
+      }
+    }
+  }
+
+  @keyframes slide-left {
+    from { transform: translateX(5%); }
+    to { transform: translateX(-45%); }
+  }
+
+  @keyframes slide-right {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0%); }
   }
 
   .hero-content {

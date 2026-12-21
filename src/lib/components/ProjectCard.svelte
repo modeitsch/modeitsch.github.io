@@ -1,10 +1,11 @@
 <script>
   import { Github, ExternalLink } from 'lucide-svelte';
+  import { pointerGlow } from '$lib/actions/pointerGlow.js';
 
   let { project } = $props();
 </script>
 
-<article class="project-card">
+<article class="project-card glow-card reveal" use:pointerGlow>
   <div class="project-header">
     <h3 class="project-title">{project.title}</h3>
     <div class="project-links">

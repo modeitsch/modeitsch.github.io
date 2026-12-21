@@ -8,11 +8,35 @@
   import PageTransition from '$lib/components/PageTransition.svelte';
   import BackToTop from '$lib/components/BackToTop.svelte';
   import { onMount } from 'svelte';
+  import { onNavigate } from '$app/navigation';
   import { initAudio } from '$lib/stores/sound.js';
 
   let { children } = $props();
 
+  // Browsers with the View Transitions API get the lime-curtain page wipe
+  // (styles in app.css); others keep the Svelte fade in PageTransition.
+  let supportsViewTransitions = $state(false);
+
+  let showCurtain = $state(false);
+
+  onNavigate((navigation) => {
+    if (!supportsViewTransitions) return;
+    if (navigation.from?.url.pathname === navigation.to?.url.pathname) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    return new Promise((resolve) => {
+      const transition = document.startViewTransition(async () => {
+        showCurtain = true;
+        resolve();
+        await navigation.complete;
+      });
+      transition.finished.finally(() => (showCurtain = false));
+    });
+  });
+
   onMount(() => {
+    supportsViewTransitions = 'startViewTransition' in document;
+
     // Initialize audio on first user interaction
     const handleInteraction = () => {
       initAudio();
@@ -37,7 +61,7 @@
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <Header />
   <main id="main-content" class="flex-1">
-    <PageTransition>
+    <PageTransition enabled={!supportsViewTransitions}>
       {@render children()}
     </PageTransition>
   </main>
@@ -46,3 +70,7 @@
   <KonamiCode />
   <BackToTop />
 </div>
+
+{#if showCurtain}
+  <div class="vt-curtain" aria-hidden="true"></div>
+{/if}

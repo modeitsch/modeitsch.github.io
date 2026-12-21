@@ -1,9 +1,11 @@
 <script>
+  import { pointerGlow } from '$lib/actions/pointerGlow.js';
+
   let { skill } = $props();
   let SkillIcon = $derived(skill.icon);
 </script>
 
-<article class="skill-card">
+<article class="skill-card glow-card reveal" use:pointerGlow>
   <div class="icon-container">
     <SkillIcon size={28} />
   </div>
