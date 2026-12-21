@@ -4,8 +4,8 @@
   "description": "Full-stack developer passionate about creating beautiful, modern web experiences with cutting-edge technologies.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#2563eb",
+  "background_color": "#0E0F0C",
+  "theme_color": "#0E0F0C",
   "orientation": "portrait-primary",
   "icons": [
     {
