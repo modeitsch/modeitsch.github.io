@@ -19,15 +19,15 @@
   function getEventIcon(type: string) {
     switch (type) {
       case 'PushEvent':
-        return GitCommit;
+        return GitCommitIcon;
       case 'PullRequestEvent':
-        return GitPullRequest;
+        return GitPullRequestIcon;
       case 'WatchEvent':
-        return Star;
+        return StarIcon;
       case 'CreateEvent':
-        return GitBranch;
+        return GitBranchIcon;
       default:
-        return Github;
+        return GithubLogoIcon;
     }
   }
 
